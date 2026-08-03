@@ -10,7 +10,9 @@ export const DashboardActions =createActionGroup({
         "load profile success":props<{profile:UserProfileData}>(), 
         "load profile failure":props<{error:ApiError}>(), 
         "load orders success":props<{orders:OrderHistoryResponse}>(), 
-        "load orders failure":props<{error:ApiError}>()
+        "load orders failure":props<{error:ApiError}>(),
+        "change page":props<{page:number}>(),
+        "search orders":props<{term:string}>()
     
     
 

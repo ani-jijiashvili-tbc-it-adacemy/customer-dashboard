@@ -1,0 +1,11 @@
+.dashboard{
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 16px;
+    &__profile, &__orders{
+        padding: 16px 18px;
+        border-radius: 8px;
+        background-color: whitesmoke
+    }
+}

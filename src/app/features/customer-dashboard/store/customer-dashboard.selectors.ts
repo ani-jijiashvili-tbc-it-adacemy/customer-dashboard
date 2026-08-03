@@ -15,6 +15,9 @@ export const selectProfileError=createSelector(
     (state)=>state.profileError
 
 )
+export const selectOrders=createSelector(selectDashboardState, 
+    (state)=>state.orders
+)
 export const selectorderLoading=createSelector(
     selectDashboardState,
     (state)=>state.ordersLoading

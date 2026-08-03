@@ -4,6 +4,7 @@ export const initialState:DashboardState={
     profile:null, 
     profileLoading:false, 
     profileError:null, 
+    allOrders:[],
     orders:[], 
     ordersLoading:false,
     ordersError:null, 

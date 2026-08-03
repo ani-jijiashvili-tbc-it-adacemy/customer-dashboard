@@ -1,1 +1,31 @@
-<p>dashboard works!</p>
+<div class="dashboard">
+    <section class="dashboard__profile" aria-label="User profile">
+        @if (profileLoading()) {
+            <app-skeleton [lines]="4"></app-skeleton>
+
+        }@else if (profileError(); as error) {
+            <app-message [text]="error.message" type="error"></app-message>
+        }@else if(profile(); as userProfile){
+            <app-user-profile [profile]="userProfile"></app-user-profile>
+        }
+    </section>
+    <section class="dashboard__orders" aria-label="Order history">
+        <app-order-search (search)="onSearch($event)"></app-order-search>
+        @if(ordersLoading()){
+            <app-skeleton [lines]="5"></app-skeleton>
+        }@else if(ordersError(); as error){
+            <app-message [text]="error.message" type="error"></app-message>
+        }@else if(orders(); as orderList){
+            <app-order-list [orders]="pagedOrders()"></app-order-list>
+            @if(pagination(); as page){
+                <app-pagination
+                [page]="page.page"
+                [pageSize]="page.pageSize"
+                [totalItems]="page.totalItems"
+                (pageChange)="onPageChange($event)"
+                
+                ></app-pagination>
+            }
+        }
+    </section>
+</div>

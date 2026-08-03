@@ -12,6 +12,7 @@ export interface DashboardState {
   profile: UserProfileData | null;
   profileLoading: boolean;
   profileError: ApiError | null;
+  allOrders: DisplayOrder[];
   orders: DisplayOrder[];
   ordersLoading: boolean;
   ordersError: ApiError | null;
