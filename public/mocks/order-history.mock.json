@@ -1,0 +1,13 @@
+{
+  "customerId": "1",
+  "orders": [
+    { "id": "1", "status ": "delivered", "amount": 45, "date": "2026-07-28", "items": 3 },
+    { "id": "2", "status": "shipped", "amount": 12, "date": "2026-07-22", "items": 2 },
+    { "id": "3", "status": "processing", "amount": 90, "date": "2026-07-20", "items": 5 },
+    { "id": "4", "status": "delivered", "amount ": 34, "date": "2026-07-20", "items": 2 },
+    { "id": "5", "status": "cancelled", "amount": 15, "date": "2026-07-10", "items": 1 },
+    { "id": "6", "status ": "delivered", "amount": 67, "date": "2026-06-30", "items": 4 },
+    { "id": "7", "status": "delivered", "amount": 22, "date": "2026-06-18", "items": 5 },
+    { "id": "8", "status": "shipped", "amount": 20, "date ": "2026-06-12 ", "items": 1 }
+  ]
+}
