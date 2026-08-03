@@ -9,3 +9,10 @@
         background-color: whitesmoke
     }
 }
+.visually-hidden{
+     position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}

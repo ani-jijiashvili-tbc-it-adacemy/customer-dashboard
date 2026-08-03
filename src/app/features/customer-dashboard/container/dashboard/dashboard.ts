@@ -1,8 +1,8 @@
 import { Component, computed, inject, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
 import {
-  selectOrderError,
-  selectorderLoading,
+  selectOrdersError,
+  selectOrdersLoading,
   selectOrders,
   selectPagination,
   selectProfile,
@@ -29,12 +29,12 @@ export class Dashboard implements OnInit {
   public profileLoading = this.store.selectSignal(selectProfileLoading);
   public profileError = this.store.selectSignal(selectProfileError);
   public orders = this.store.selectSignal(selectOrders);
-  public ordersLoading = this.store.selectSignal(selectorderLoading);
-  public ordersError = this.store.selectSignal(selectOrderError);
+  public ordersLoading = this.store.selectSignal(selectOrdersLoading);
+  public ordersError = this.store.selectSignal(selectOrdersError);
   public pagination = this.store.selectSignal(selectPagination);
   public pagedOrders = computed(() => {
-    const allOrders = this.orders()
-    const { page, pageSize } = this.pagination()
+    const allOrders = this.orders();
+    const { page, pageSize } = this.pagination();
     const start = (page - 1) * pageSize;
     return allOrders.slice(start, start + pageSize);
   });
@@ -48,5 +48,10 @@ export class Dashboard implements OnInit {
   public onSearch(term: string): void {
     this.store.dispatch(DashboardActions.searchOrders({ term }));
   }
-
+  public isSearchDisabled = computed(() => {
+    return this.ordersLoading() || !!this.ordersError();
+  });
+  public onRetry(): void {
+  this.store.dispatch(DashboardActions.loadDashboard());
+}
 }

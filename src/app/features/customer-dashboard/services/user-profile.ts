@@ -14,7 +14,7 @@ export class UserProfile {
             withRetry(), 
             catchError((err)=>{
                 const error:ApiError={
-                    message:err.message|| "failed to load profile",
+                    message:"unable to load information, please try again later",
                     status:err.status,
                     source:'user-profile '
                 }

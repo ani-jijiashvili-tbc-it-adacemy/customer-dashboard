@@ -1,4 +1,4 @@
-export type OrderStatus = "delivered" | "shipped"| "processing" | "cancelled"
+export type OrderStatus = "delivered" | "shipped"| "processing" | "cancelled"|"unknown"
 
 export interface Order {
   id: string

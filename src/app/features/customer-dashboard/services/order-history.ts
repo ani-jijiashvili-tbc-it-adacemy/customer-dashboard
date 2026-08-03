@@ -14,7 +14,7 @@ export class OrderHistory {
         return this.http.get<OrderHistoryResponse>(API_ENDPOINTS.orderHistory).pipe(
             withRetry(), catchError((err)=>{
                 const error:ApiError={
-                    message:err.message || 'failed to loaed orders', 
+                    message:"unable to load order list, please try again later", 
                     status:err.status, 
                     source:"order-history"
                 }

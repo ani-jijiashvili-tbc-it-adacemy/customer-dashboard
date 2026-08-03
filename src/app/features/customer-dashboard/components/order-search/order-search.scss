@@ -15,5 +15,8 @@
     background: rgb(113, 112, 112);
     color: white;
     cursor: pointer;
+    &:disabled{
+      cursor:not-allowed;
+    }
   }
 }

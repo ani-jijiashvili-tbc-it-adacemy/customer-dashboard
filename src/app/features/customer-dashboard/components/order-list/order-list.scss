@@ -6,12 +6,37 @@
     border-bottom: 1px solid whitesmoke;
   }
 
-  &__status {
-    text-transform: capitalize;
-    color: darkgrey;
+ &__status {
+  text-transform: capitalize;
+  font-weight: 500;
+
+  &--delivered {
+    color: green;
   }
+
+  &--shipped {
+    color: darkorange;
+  }
+
+  &--processing {
+    color: dodgerblue;
+  }
+
+  &--cancelled {
+    color: crimson;
+  }
+
+  &--unknown {
+    color: gray;
+  }
+}
 
   &__amount {
     font-weight: bold;
   }
+  &__empty {
+  padding: 20px 0;
+  text-align: center;
+  color: grey;
+}
 }

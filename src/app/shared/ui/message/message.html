@@ -1,3 +1,6 @@
 <div class="message" [class]="scssClass()" role="alert">
   <span class="message__text">{{ text() }}</span>
+  @if(showRetry()){
+    <button class="message__retry" type="button" (click)="onRetry()">Retry</button>
+  }
 </div>
