@@ -1,0 +1,30 @@
+import { createFeatureSelector, createSelector } from "@ngrx/store";
+import { DashboardState } from "../models/dashboard.model";
+
+export const selectDashboardState=createFeatureSelector<DashboardState>('dashboard')
+export const selectProfile=createSelector(
+    selectDashboardState,
+    (state)=>state.profile
+)
+export const selectProfileLoading=createSelector(
+    selectDashboardState,
+    (state)=>state.profileLoading
+)
+export const selectProfileError=createSelector(
+    selectDashboardState,
+    (state)=>state.profileError
+
+)
+export const selectorderLoading=createSelector(
+    selectDashboardState,
+    (state)=>state.ordersLoading
+)
+export const selectOrderError=createSelector(
+    selectDashboardState,
+    (state)=>state.ordersError
+
+)
+export const selectPagination=createSelector(
+    selectDashboardState, 
+    (state)=>state.pagination
+)

@@ -1,4 +1,4 @@
-export interface UserProfile {
+export interface UserProfileData {
   id: string,
   firstName: string,
   lastName: string,
