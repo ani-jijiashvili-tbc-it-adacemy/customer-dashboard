@@ -1,1 +1,5 @@
-<p>skeleton works!</p>
+<div class="skeleton" role="status" aria-label="Loading">
+    @for(item of items(); track $index){
+        <div class="skeleton__line"></div>
+    }
+</div>

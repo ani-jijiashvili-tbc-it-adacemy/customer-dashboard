@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { DisplayOrder } from '../../models/dashboard.model';
 
 @Component({
   selector: 'app-order-list',
@@ -6,4 +7,6 @@ import { Component } from '@angular/core';
   templateUrl: './order-list.html',
   styleUrl: './order-list.scss',
 })
-export class OrderList {}
+export class OrderList {
+  public orders=input.required<DisplayOrder[]>()
+}

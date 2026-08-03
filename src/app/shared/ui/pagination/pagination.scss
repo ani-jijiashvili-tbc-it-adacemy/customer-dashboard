@@ -1,0 +1,20 @@
+.pagination{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    &__btn{
+        padding: 8px 16px;
+        border: 1px solid black;
+        border-radius: 8px;
+        background-color: lightcyan;
+        cursor: pointer;
+        &:disabled{
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+    &__info{
+        font-size: 16px;
+        color:darkslategrey
+    }
+}

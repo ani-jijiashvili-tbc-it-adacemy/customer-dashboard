@@ -1,1 +1,21 @@
-<p>pagination works!</p>
+<div class="pagination" role="navigation" aria-label="Pagination">
+  <button
+    class="pagination__btn"
+    type="button"
+    [disabled]="firstPage()"
+    (click)="previous()"
+    aria-label="previus page"
+  >
+    Previოus
+  </button>
+  <span class="pagination__info">Page {{ page() }} of {{ totalPages() }}</span>
+  <button
+    class="pagination__btn"
+    type="button"
+    [disabled]="lastPage()"
+    (click)="next()"
+    aria-label="next page"
+  >
+    Next
+  </button>
+</div>

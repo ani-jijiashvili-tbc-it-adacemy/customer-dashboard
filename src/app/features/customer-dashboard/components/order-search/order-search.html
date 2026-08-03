@@ -1,1 +1,10 @@
-<p>order-search works!</p>
+<form class="order-search" (ngSubmit)="onSearch()">
+  <input
+    class="order-search__input"
+    type="text"
+    [formControl]="searchControl"
+    placeholder="search orders"
+    aria-label="search orders"
+  />
+  <button class="order-search__btn" type="submit">Search</button>
+</form>

@@ -1,1 +1,11 @@
-<p>order-list works!</p>
+<ul class="order-list">
+  @for (order of orders(); track order.id) {
+    <li class="order-list__item">
+      <span class="order-list__id">{{ order.id }}</span>
+      <span class="order-list__status">{{ order.status }}</span>
+      <span class="order-list__amount">{{ order.amountLabel }}</span>
+      <span class="order-list__date">{{ order.dateLabel }}</span>
+      <span class="order-list__items">{{ order.items }}</span>
+    </li>
+  }
+</ul>

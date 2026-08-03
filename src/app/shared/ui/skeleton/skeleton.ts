@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, computed, input, Signal } from '@angular/core';
 
 @Component({
   selector: 'app-skeleton',
@@ -6,4 +6,7 @@ import { Component } from '@angular/core';
   templateUrl: './skeleton.html',
   styleUrl: './skeleton.scss',
 })
-export class Skeleton {}
+export class Skeleton {
+  public lines=input<number>(3)
+  public items:Signal<number[]>=computed(()=>Array(this.lines()))
+}

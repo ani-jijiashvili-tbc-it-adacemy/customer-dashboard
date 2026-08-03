@@ -1,8 +1,9 @@
 import { Component, signal } from '@angular/core';
+import { Skeleton } from './shared/ui/skeleton/skeleton';
 
 @Component({
   selector: 'app-root',
-  imports: [],
+  imports: [Skeleton],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })

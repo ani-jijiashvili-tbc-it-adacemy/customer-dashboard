@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { UserProfileData } from '../../models/user-profile.model';
 
 @Component({
   selector: 'app-user-profile',
@@ -6,4 +7,8 @@ import { Component } from '@angular/core';
   templateUrl: './user-profile.html',
   styleUrl: './user-profile.scss',
 })
-export class UserProfile {}
+export class UserProfile {
+  public profile=input.required<UserProfileData>()
+
+
+}

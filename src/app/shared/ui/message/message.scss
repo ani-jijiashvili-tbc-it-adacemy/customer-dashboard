@@ -1,0 +1,14 @@
+.message{
+    padding: 8px 16px;
+    border-radius: 8px;
+    background-color: rgb(238, 233, 233);
+    &--info {
+        color: darkslategrey
+    }
+    &--error{
+        color:red;
+    }
+    &__text{
+        font-size: 14px;
+    }
+}

@@ -1,0 +1,19 @@
+.order-search {
+  display: flex;
+  gap: 8px;
+
+  &__input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid whitesmoke;
+    border-radius: 8px;
+  }
+  &__btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    background: rgb(113, 112, 112);
+    color: white;
+    cursor: pointer;
+  }
+}

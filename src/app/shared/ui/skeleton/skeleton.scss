@@ -1,0 +1,22 @@
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  &__line {
+    height: 15px;
+    border-radius: 8px;
+    background-color:white;
+    animation: shimmer 1.5s infinite;
+  }
+  @keyframes shimmer {
+    0% {
+      background-color:rgb(219, 217, 217);
+    }
+    50% {
+      background-color: rgb(200, 198, 198);
+    }
+    100% {
+      background-color: rgb(219, 217, 217);
+    }
+  }
+}
