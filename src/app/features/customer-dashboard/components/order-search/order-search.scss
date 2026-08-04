@@ -10,16 +10,16 @@
   &__input {
     flex: 1;
     padding: 8px 12px;
-    border: 1px solid darkgray;
+    border:1px solid $border;;
     border-radius: $radius;
     transition: border-color 0.2s;
 
     &:disabled {
       cursor: not-allowed;
-      background-color: whitesmoke;
+      background-color: $bg;
     }
     &:focus{
-      border: 2px solid rgb(70, 140, 197);
+      border: 2px solid $accent;
       outline: none;
     }
   }
@@ -27,12 +27,12 @@
     padding: 8px 16px;
     border: none;
     border-radius: $radius;
-    background: rgb(70, 140, 197);
+    background: $accent;
     color: white;
     cursor: pointer;
     transition: background-color 0.2s;
     &:hover {
-      background-color: rgb(55, 110, 155);
+      background-color: darken($accent, 10%);
     }
 
     &:disabled {

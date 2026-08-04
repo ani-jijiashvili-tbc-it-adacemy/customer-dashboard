@@ -1,28 +1,39 @@
 @use '../../styles/variables' as *;
+@use '../../styles/breakpoints' as *;
+
 .message {
   padding: 8px 16px;
   border-radius: $radius;
-  background-color:whitesmoke;
+  background-color: $bg;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  @include tablet{
+    flex-direction: column;
+    gap: $gap-small;
+  }
   &--info {
-    color: darkslategrey;
+    	color: $text;
   }
   &--error {
-    color: red;
+    color: $error;
   }
   &__text {
-    font-size: 14px;
+    font-size: 16px;
+    font-weight: 700;
   }
   &__retry {
-    margin-left: 12px;
-    padding: 4px 12px;
+    padding: 8px 16px;
     border: 1px solid currentColor;
     border-radius: 4px;
     background: transparent;
     color: inherit;
     cursor: pointer;
+    margin-left: 8px;
 
     &:hover {
-      background: rgba(0, 0, 0, 0.05);
+      background: rgb(247, 188, 188);
+      color: black;
     }
   }
 }

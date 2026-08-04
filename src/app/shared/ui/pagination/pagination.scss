@@ -1,13 +1,19 @@
 @use '../../styles/variables' as *;
+@use '../../styles/breakpoints' as *;
+
 .pagination {
   display: flex;
   align-items: center;
   gap: $gap-small;
+    @include tablet{
+
+    gap: 4px;
+  }
   &__btn {
     padding: 8px 16px;
-    border: 1px solid darkgray;
+    border: 1px solid $border;
     border-radius: $radius;
-    background-color: white;
+    background-color: $card-bg;
     cursor: pointer;
     &:disabled {
       opacity: 0.5;

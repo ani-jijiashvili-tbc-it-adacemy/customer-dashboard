@@ -2,7 +2,7 @@
 @use '../../../../shared/styles/breakpoints' as *;
 
 .order-list {
-    width: 100%;
+  width: 100%;
   table-layout: fixed;
   border-collapse: collapse;
 
@@ -13,7 +13,7 @@
       font-weight: bold;
       color: $muted;
       text-align: left;
-      border-bottom: 2px solid whitesmoke;
+      border-bottom: 2px solid $border;
     }
 
     @include mobile {
@@ -24,7 +24,7 @@
   &__item {
     td {
       padding: $gap-small 0;
-      border-bottom: 1px solid whitesmoke;
+      border-bottom: 1px solid $border;
       text-align: left;
     }
 
@@ -33,13 +33,16 @@
       flex-direction: column;
       gap: 6px;
       padding: $gap-big 0;
-      border-bottom: 1px solid rgb(206, 184, 184);
+      border-bottom: 1px solid $border;
+
       td {
         display: flex;
         justify-content: space-between;
         padding: 0;
-        border: none;
+        background-color: $card-bg;
+        padding: 8px 16px;
         align-items: center;
+        border-radius: 4px;
       }
 
       td::before {
@@ -59,22 +62,22 @@
     font-size: 13px;
 
     &--delivered {
-      color: green;
+      color: $success;
       background-color: rgb(221, 243, 232);
     }
 
     &--shipped {
-      color: darkorange;
+      color: $warning;
       background-color: rgb(250, 236, 217);
     }
 
     &--processing {
-      color: rgb(99, 99, 233);
+      color:$info;;
       background-color: rgb(220, 236, 251);
     }
 
     &--cancelled {
-      color: red;
+      color:$error;
       background-color: rgb(241, 211, 211);
     }
 

@@ -25,5 +25,14 @@ describe('mapOrders', () => {
     ] as Order[];
     const result = mapOrders(brokenOrders);
     expect(result[0].status).toBe('unknown');
+  })
+  it("sorts orders by date, newest first", () => {
+    const orders: Order[] = [
+      { id: '1', status: 'delivered', amount: 10, date: '2026-06-01', items: 1 },
+      { id: '2', status: 'shipped', amount: 20, date: '2026-07-28', items: 2 },
+      { id: '3', status: 'processing', amount: 30, date: '2026-07-10', items: 3 },
+    ];
+    const result = mapOrders(orders);
+    expect(result.map((o) => o.id)).toEqual(['2', '3', '1']);
   });
 });

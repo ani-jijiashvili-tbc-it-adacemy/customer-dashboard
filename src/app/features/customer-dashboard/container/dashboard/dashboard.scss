@@ -14,9 +14,9 @@
     width: 100%;
   }
   &__orders {
-    background-color: whitesmoke;
+    background-color: $bg;
     padding: 16px 18px;
-    border: 1px solid darkgray;
+    border: 1px solid $border;
     display: flex;
     flex-direction: column;
     gap: $gap-big;
