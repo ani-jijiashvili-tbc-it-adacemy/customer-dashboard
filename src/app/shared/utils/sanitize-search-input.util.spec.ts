@@ -16,4 +16,5 @@ describe('sanitizeSearchInput', () => {
   it('returns empty string when input is empty', () => {
     expect(sanitizeSearchInput('')).toBe('');
   });
+  
 });

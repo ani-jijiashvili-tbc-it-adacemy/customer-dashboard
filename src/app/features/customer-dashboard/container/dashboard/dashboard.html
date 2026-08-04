@@ -8,7 +8,7 @@
     @if (profileLoading()) {
       <app-skeleton [lines]="4"></app-skeleton>
     } @else if (profileError(); as error) {
-      <app-message [text]="error.message" type="error" [showRetry]="true" (retry)="onRetry()"></app-message>
+      <app-message [text]="error.message" type="error" [showRetry]="true" (retry)="onRetryProfile()"></app-message>
     } @else if (profile(); as userProfile) {
       <app-user-profile [profile]="userProfile"></app-user-profile>
     }
@@ -21,7 +21,7 @@
     @if (ordersLoading()) {
       <app-skeleton [lines]="5"></app-skeleton>
     } @else if (ordersError(); as error) {
-      <app-message [text]="error.message" type="error" [showRetry]="true" (retry)="onRetry()"></app-message>
+      <app-message [text]="error.message" type="error" [showRetry]="true" (retry)="onRetryOrders()"></app-message>
     } @else if (orders(); as orderList) {
       <app-order-list [orders]="pagedOrders()"></app-order-list>
       @if (pagination(); as page) {

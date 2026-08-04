@@ -38,32 +38,54 @@ describe('Dashboard', () => {
     store = TestBed.inject(MockStore);
   });
 
-  it("creates the component", () => {
-    expect(component).toBeTruthy()
-  })
-  it("dispatches loadDashboard on init", () => {
-    const dispatchSpy = vi.spyOn(store, 'dispatch')
+  it('creates the component', () => {
+    expect(component).toBeTruthy();
+  });
+  it('dispatches loadDashboard on init', () => {
+    const dispatchSpy = vi.spyOn(store, 'dispatch');
     fixture.detectChanges();
     expect(dispatchSpy).toHaveBeenCalledWith(DashboardActions.loadDashboard());
-  })
+  });
   it('dispatches changePage when onPageChange is called', () => {
-    const dispatchSpy = vi.spyOn(store, 'dispatch')
-    component.onPageChange(2);
-    expect(dispatchSpy).toHaveBeenCalledWith(DashboardActions.changePage({ page: 2 }))
-  })
-
-
-
-  it("dispatchhes searchorders when onsearch is called", () => {
     const dispatchSpy = vi.spyOn(store, 'dispatch');
-    component.onSearch('delivered')
+    component.onPageChange(2);
+    expect(dispatchSpy).toHaveBeenCalledWith(DashboardActions.changePage({ page: 2 }));
+  });
+
+  it('dispatchhes searchorders when onsearch is called', () => {
+    const dispatchSpy = vi.spyOn(store, 'dispatch');
+    component.onSearch('delivered');
     expect(dispatchSpy).toHaveBeenCalledWith(DashboardActions.searchOrders({ term: 'delivered' }));
-  })
+  });
   it('slices orders correctly for the current page', () => {
     store.overrideSelector(selectOrders, [
-      { id: '1', status: 'delivered', amount: 45, date: '2026-07-28', items: 3, amountLabel: '$45', dateLabel: '2026-07-28' },
-      { id: '2', status: 'shipped', amount: 12, date: '2026-07-22', items: 2, amountLabel: '$12', dateLabel: '2026-07-22' },
-      { id: '3', status: 'processing', amount: 90, date: '2026-07-20', items: 5, amountLabel: '$90', dateLabel: '2026-07-20' },
+      {
+        id: '1',
+        status: 'delivered',
+        amount: 45,
+        date: '2026-07-28',
+        items: 3,
+        amountLabel: '$45',
+        dateLabel: '2026-07-28',
+      },
+      {
+        id: '2',
+        status: 'shipped',
+        amount: 12,
+        date: '2026-07-22',
+        items: 2,
+        amountLabel: '$12',
+        dateLabel: '2026-07-22',
+      },
+      {
+        id: '3',
+        status: 'processing',
+        amount: 90,
+        date: '2026-07-20',
+        items: 5,
+        amountLabel: '$90',
+        dateLabel: '2026-07-20',
+      },
     ]);
     store.overrideSelector(selectPagination, { page: 1, pageSize: 2, totalItems: 3 });
     store.refreshState();
@@ -71,4 +93,14 @@ describe('Dashboard', () => {
     expect(component.pagedOrders().length).toBe(2);
     expect(component.pagedOrders()[0].id).toBe('1');
   })
+  it("dispatches retryProfile when onRetryProfile is called", () => {
+    const dispatchSpy = vi.spyOn(store, 'dispatch');
+    component.onRetryProfile();
+    expect(dispatchSpy).toHaveBeenCalledWith(DashboardActions.retryProfile());
+  });
+  it("dispatches retryOrders when onRetryOrders is called", () => {
+    const dispatchSpy = vi.spyOn(store, 'dispatch');
+    component.onRetryOrders();
+    expect(dispatchSpy).toHaveBeenCalledWith(DashboardActions.retryOrders());
+  });
 });

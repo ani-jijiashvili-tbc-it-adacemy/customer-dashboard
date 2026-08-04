@@ -37,4 +37,8 @@ export class OrderSearch {
     this.hasValue.set(false)
     this.search.emit("")
   }
+  public onFormSubmit(event: Event): void {
+  event.preventDefault();
+  this.onSearch();
+}
 }

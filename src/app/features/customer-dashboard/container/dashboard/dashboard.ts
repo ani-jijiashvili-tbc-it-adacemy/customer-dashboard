@@ -51,7 +51,10 @@ export class Dashboard implements OnInit {
   public isSearchDisabled = computed(() => {
     return this.ordersLoading() || !!this.ordersError();
   });
-  public onRetry(): void {
-  this.store.dispatch(DashboardActions.loadDashboard());
-}
+  public onRetryProfile(): void {
+    this.store.dispatch(DashboardActions.retryProfile());
+  }
+  public onRetryOrders(): void {
+    this.store.dispatch(DashboardActions.retryOrders());
+  }
 }

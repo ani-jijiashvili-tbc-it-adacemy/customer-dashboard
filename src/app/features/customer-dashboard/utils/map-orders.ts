@@ -18,5 +18,11 @@ const status = order.status ?? 'unknown';
   })
 
   
-  return mapped.sort((a,b)=>new Date(b.date).getTime()-new Date(a.date).getTime())
+    return mapped.sort((a, b) => {
+    const timeA = new Date(a.date).getTime();
+    const timeB = new Date(b.date).getTime();
+    const safeA = Number.isNaN(timeA) ? -Infinity : timeA;
+    const safeB = Number.isNaN(timeB) ? -Infinity : timeB;
+    return safeB - safeA;
+  })
 }

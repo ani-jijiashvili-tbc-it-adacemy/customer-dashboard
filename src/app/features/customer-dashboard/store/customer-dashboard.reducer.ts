@@ -51,4 +51,14 @@ export const dashboardReducer = createReducer(
       pagination: { ...state.pagination, page: 1, totalItems: filtered.length },
     };
   }),
+  on(DashboardActions.retryProfile, (state) => ({
+    ...state,
+    profileLoading: true,
+    profileError: null,
+  })),
+  on(DashboardActions.retryOrders, (state) => ({
+    ...state,
+    ordersLoading: true,
+    ordersError: null,
+  })),
 );

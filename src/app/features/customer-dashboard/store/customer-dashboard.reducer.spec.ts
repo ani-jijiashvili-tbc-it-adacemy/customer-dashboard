@@ -58,5 +58,17 @@ describe("dashboardReducer", () => {
     const filteredState = dashboardReducer(pagedState, DashboardActions.searchOrders({ term: "shipped" }));
     expect(filteredState.pagination.page).toBe(1);
     expect(filteredState.orders.length).toBe(1);
-  });
+  })
+  it("retryOrders does not affect profile state", () => {
+     const loadedState = dashboardReducer(
+       initialState,
+       DashboardActions.loadProfileSuccess({
+         profile: { id: '1', firstName: 'Ani', lastName: 'J', email: 'a@a.com', phone: '123', city: 'Tbilisi' },
+       })
+     )
+     const state = dashboardReducer(loadedState, DashboardActions.retryOrders());
+     expect(state.profile).not.toBeNull();
+     expect(state.profileLoading).toBe(false);
+     expect(state.ordersLoading).toBe(true);
+   });
 });

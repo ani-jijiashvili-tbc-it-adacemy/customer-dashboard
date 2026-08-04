@@ -1,4 +1,4 @@
-<form class="order-search" >
+<form class="order-search" (submit)="onFormSubmit($event)">
   <input
     class="order-search__input"
     type="text"
@@ -7,7 +7,7 @@
     placeholder="search orders"
     aria-label="search orders"
   />
-  <button class="order-search__btn" type="button" (click)="onSearch()"[disabled]="disabled()"  [attr.aria-disabled]="disabled()">Search</button>
+  <button class="order-search__btn" type="submit" [disabled]="disabled()" [attr.aria-disabled]="disabled()">Search</button>
   @if(hasValue()){
     <button class="order-search__btn order-search__btn--clear" type="button" (click)="onClear()" [disabled]="disabled()" aria-label="clear search">Clear</button>
   }

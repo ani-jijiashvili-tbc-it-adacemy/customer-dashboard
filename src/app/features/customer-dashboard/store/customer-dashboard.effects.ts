@@ -14,7 +14,7 @@ export class CustomerDashboardEffects {
 
   loadProfile$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(DashboardActions.loadDashboard),
+      ofType(DashboardActions.loadDashboard, DashboardActions.retryProfile),
       switchMap(() =>
         this.userProfileService.getUserProfile().pipe(
           map((profile) => DashboardActions.loadProfileSuccess({ profile })),
@@ -25,7 +25,7 @@ export class CustomerDashboardEffects {
   );
   loadOrders$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(DashboardActions.loadDashboard),
+      ofType(DashboardActions.loadDashboard, DashboardActions.retryOrders),
       switchMap(()=>
     this.userHistoryService.getOrderHistory().pipe(
         map((orders)=>DashboardActions.loadOrdersSuccess({orders})),

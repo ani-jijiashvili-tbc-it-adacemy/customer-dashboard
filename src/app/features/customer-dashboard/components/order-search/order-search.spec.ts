@@ -37,4 +37,12 @@ describe("OrderSearch", () => {
     expect(emitted).toBe('');
     expect(component.searchControl.value).toBe('');
   });
+  it("triggers search on form submit (Enter key)", () => {
+  let emitted = '';
+  component.search.subscribe((value: string) => (emitted = value));
+  component.searchControl.setValue('shipped');
+  const form = fixture.nativeElement.querySelector('form');
+  form.dispatchEvent(new Event('submit', { cancelable: true }));
+  expect(emitted).toBe('shipped');
+})
 });

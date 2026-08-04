@@ -34,5 +34,14 @@ describe('mapOrders', () => {
     ];
     const result = mapOrders(orders);
     expect(result.map((o) => o.id)).toEqual(['2', '3', '1']);
-  });
+  })
+  it("places orders with missing dates at the end when sorting", () => {
+  const orders: Order[] = [
+    { id: '1', status: 'delivered', amount: 45, date: '2026-07-28', items: 3 },
+    { id: '2', status: 'shipped', amount: 12, items: 2 } as Order,
+    { id: '3', status: 'processing', amount: 90, date: '2026-07-10', items: 5 },
+  ];
+  const result = mapOrders(orders);
+  expect(result.map((o) => o.id)).toEqual(['1', '3', '2']);
+})
 });
