@@ -1,22 +1,50 @@
+@use '../../../../shared/styles/variables' as *;
+@use '../../../../shared/styles/breakpoints' as *;
 .order-search {
   display: flex;
-  gap: 8px;
+  gap: $gap-small;
+  @include mobile {
+    flex-direction: column;
+  }
 
   &__input {
     flex: 1;
     padding: 8px 12px;
-    border: 1px solid whitesmoke;
-    border-radius: 8px;
+    border: 1px solid darkgray;
+    border-radius: $radius;
+    transition: border-color 0.2s;
+
+    &:disabled {
+      cursor: not-allowed;
+      background-color: whitesmoke;
+    }
+    &:focus{
+      border: 2px solid rgb(70, 140, 197);
+      outline: none;
+    }
   }
   &__btn {
     padding: 8px 16px;
     border: none;
-    border-radius: 6px;
-    background: rgb(113, 112, 112);
+    border-radius: $radius;
+    background: rgb(70, 140, 197);
     color: white;
     cursor: pointer;
-    &:disabled{
-      cursor:not-allowed;
+    transition: background-color 0.2s;
+    &:hover {
+      background-color: rgb(55, 110, 155);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+  &--clear {
+    background-color: darkgray;
+
+    &:hover {
+      background-color: gray;
     }
   }
 }

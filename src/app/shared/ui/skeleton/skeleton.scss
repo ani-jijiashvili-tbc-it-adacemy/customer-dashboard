@@ -1,22 +1,25 @@
+@use '../../styles/variables' as *;
+
 .skeleton {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: $gap-small;
   &__line {
     height: 15px;
-    border-radius: 8px;
-    background-color:white;
+    border-radius: $radius;
+    background-color: rgb(219, 217, 217);
     animation: shimmer 1.5s infinite;
   }
-  @keyframes shimmer {
-    0% {
-      background-color:rgb(219, 217, 217);
-    }
-    50% {
-      background-color: rgb(200, 198, 198);
-    }
-    100% {
-      background-color: rgb(219, 217, 217);
-    }
+}
+
+@keyframes shimmer {
+  0% {
+    background-color: rgb(219, 217, 217);
+  }
+  50% {
+    background-color: rgb(200, 198, 198);
+  }
+  100% {
+    background-color: rgb(219, 217, 217);
   }
 }

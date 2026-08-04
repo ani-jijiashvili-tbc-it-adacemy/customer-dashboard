@@ -1,16 +1,32 @@
-.dashboard{
+@use '../../../../shared/styles/variables' as *;
+@use '../../../../shared/styles/breakpoints' as *;
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr 4fr;
+  gap: $gap-big;
+  padding: $gap;
+  @include tablet {
+    grid-template-columns: 1fr;
+  }
+  &__profile,
+  &__orders {
+    border-radius: 8px;
+    width: 100%;
+  }
+  &__orders {
+    background-color: whitesmoke;
+    padding: 16px 18px;
+    border: 1px solid darkgray;
     display: flex;
     flex-direction: column;
-    gap: 24px;
-    padding: 16px;
-    &__profile, &__orders{
-        padding: 16px 18px;
-        border-radius: 8px;
-        background-color: whitesmoke
+    gap: $gap-big;
+    app-pagination {
+      align-self: center;
     }
+  }
 }
-.visually-hidden{
-     position: absolute;
+.visually-hidden {
+  position: absolute;
   width: 1px;
   height: 1px;
   overflow: hidden;

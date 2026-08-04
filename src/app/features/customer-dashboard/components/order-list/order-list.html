@@ -1,15 +1,26 @@
-<ul class="order-list">
-  @for (order of orders(); track order.id) {
-    <li class="order-list__item"  [attr.aria-label]="'Order ' + order.id + ', ' + order.status + ', ' + order.amountLabel">
-      <span class="order-list__id">#{{ order.id }}</span>
-      <span class="order-list__status" [class]="'order-list__status order-list__status--' + order.status">{{ order.status }}</span>
-      <span class="order-list__amount">{{ order.amountLabel }}</span>
-      <span class="order-list__date">{{ order.dateLabel }}</span>
-      <span class="order-list__items">{{ order.items }}</span>
-    </li>
-  }@empty {
-    <li class="order-list__empty">
-      no orders found
-    </li>
-  }
-</ul>
+<table class="order-list">
+  <thead>
+    <tr class="order-list__header">
+      <th>ID</th>
+      <th>Status</th>
+      <th>Amount</th>
+      <th>Date</th>
+      <th>Items</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (order of orders(); track order.id) {
+      <tr class="order-list__item" [attr.aria-label]="'Order ' + order.id + ', ' + order.status + ', ' + order.amountLabel">
+        <td data-label="ID">#{{ order.id }}</td>
+        <td data-label="Status"><span class="order-list__status order-list__status--{{ order.status }}">{{ order.status }}</span></td>
+        <td data-label="Amount" class="order-list__amount">{{ order.amountLabel }}</td>
+        <td data-label="Date">{{ order.dateLabel }}</td>
+        <td data-label="Items">{{ order.items }} items</td>
+      </tr>
+    } @empty {
+      <tr>
+        <td class="order-list__empty" colspan="5">No orders found</td>
+      </tr>
+    }
+  </tbody>
+</table>

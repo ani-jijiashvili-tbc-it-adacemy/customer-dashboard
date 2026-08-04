@@ -1,42 +1,96 @@
+@use '../../../../shared/styles/variables' as *;
+@use '../../../../shared/styles/breakpoints' as *;
+
 .order-list {
+    width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+
+  &__header {
+    th {
+      padding: $gap-small 0;
+      font-size: 13px;
+      font-weight: bold;
+      color: $muted;
+      text-align: left;
+      border-bottom: 2px solid whitesmoke;
+    }
+
+    @include mobile {
+      display: none;
+    }
+  }
+
   &__item {
-    display: flex;
-    justify-content: space-between;
-    padding: 10px 0;
-    border-bottom: 1px solid whitesmoke;
+    td {
+      padding: $gap-small 0;
+      border-bottom: 1px solid whitesmoke;
+      text-align: left;
+    }
+
+    @include mobile {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: $gap-big 0;
+      border-bottom: 1px solid rgb(206, 184, 184);
+      td {
+        display: flex;
+        justify-content: space-between;
+        padding: 0;
+        border: none;
+        align-items: center;
+      }
+
+      td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: $muted;
+      }
+    }
   }
 
- &__status {
-  text-transform: capitalize;
-  font-weight: 500;
+  &__status {
+    text-transform: capitalize;
+    font-weight: 500;
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: $radius;
+    font-size: 13px;
 
-  &--delivered {
-    color: green;
-  }
+    &--delivered {
+      color: green;
+      background-color: rgb(221, 243, 232);
+    }
 
-  &--shipped {
-    color: darkorange;
-  }
+    &--shipped {
+      color: darkorange;
+      background-color: rgb(250, 236, 217);
+    }
 
-  &--processing {
-    color: dodgerblue;
-  }
+    &--processing {
+      color: rgb(99, 99, 233);
+      background-color: rgb(220, 236, 251);
+    }
 
-  &--cancelled {
-    color: crimson;
-  }
+    &--cancelled {
+      color: red;
+      background-color: rgb(241, 211, 211);
+    }
 
-  &--unknown {
-    color: gray;
+    &--unknown {
+      background-color: rgb(241, 237, 237);
+      color: $muted;
+    }
   }
-}
 
   &__amount {
     font-weight: bold;
   }
+
   &__empty {
-  padding: 20px 0;
-  text-align: center;
-  color: grey;
-}
+    padding: $gap 0;
+    text-align: center;
+    color: $muted;
+  }
 }

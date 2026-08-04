@@ -1,6 +1,7 @@
 <div class="user-profile">
-    <h2 class="user-profile__name">{{profile().firstName}}{{profile().lastName}}</h2>
-    <p class="user-profile__detail">{{profile().email}}</p>
-    <p class="user-profile__detail">{{profile().phone}}</p>
-    <p class="user-profile__detail">{{profile().city}}</p>
+  <div class="user-profile__avatar">{{ profile().firstName[0] }}{{ profile().lastName[0] }}</div>
+  <h2 class="user-profile__name">{{ profile().firstName }} {{ profile().lastName }}</h2>
+  <p class="user-profile__detail">{{ profile().email }}</p>
+  <p class="user-profile__detail">{{ profile().phone }}</p>
+  <p class="user-profile__detail">{{ profile().city }}</p>
 </div>
